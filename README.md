@@ -25,6 +25,7 @@ Then run `/mcp`, choose `til`, sign in and approve, and run `/til:setup`.
   sends the one you pick. PNG, JPEG or WebP, up to 10 MB, on a draft that has a
   destination. The chooser works on macOS, Windows, and Linux with `zenity` or
   `kdialog`.
+- Ask to publish a draft and you get a link. Only you can press Publish.
 - `/til:review` — where your drafts are.
 - `/til:setup` — destination and mode. It can create a new Learning Tree; you
   only name it.

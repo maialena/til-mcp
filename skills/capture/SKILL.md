@@ -74,3 +74,9 @@ When the user asks to change a draft you saved, call `list_drafts`, then
 instructions. If it says the draft was changed in TIL, leave it: offer a new
 draft instead. If permission is missing, ask them to run `/mcp`, choose `til`
 and sign in again.
+
+## Publishing
+
+You can't publish. When the user asks to publish a draft you saved, call
+`request_publish` and give them the link: they check it there and press Publish.
+Never say it is published.
