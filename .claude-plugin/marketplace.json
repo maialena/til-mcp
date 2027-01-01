@@ -1,0 +1,12 @@
+{
+  "name": "til",
+  "owner": { "name": "maialena" },
+  "description": "The TIL plugin.",
+  "plugins": [
+    {
+      "name": "til",
+      "source": "./",
+      "description": "Save what you learn while coding as private drafts in TIL."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "til": {
+      "type": "http",
+      "url": "https://til-main.vercel.app/api/mcp",
+      "oauth": { "clientId": "claude-code" }
+    }
+  }
+}

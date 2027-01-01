@@ -1,0 +1,10 @@
+{
+  "name": "til",
+  "version": "0.3.0",
+  "description": "Save what you learn while coding as private drafts in TIL.",
+  "author": {
+    "name": "maialena"
+  },
+  "repository": "https://github.com/maialena/til-mcp",
+  "license": "MIT"
+}
