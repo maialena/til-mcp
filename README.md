@@ -21,6 +21,10 @@ Then run `/mcp`, choose `til`, sign in and approve, and run `/til:setup`.
 - Say "TIL …" or "log that", and a draft is saved.
 - With capture on, Claude also offers up a lesson after a commit.
 - Ask Claude to change a draft it saved, as long as you haven't edited it in TIL.
+- Add a screenshot: Claude asks before saving, opens your file chooser, and
+  sends the one you pick. PNG, JPEG or WebP, up to 10 MB, on a draft that has a
+  destination. The chooser works on macOS, Windows, and Linux with `zenity` or
+  `kdialog`.
 - `/til:review` — where your drafts are.
 - `/til:setup` — destination and mode. It can create a new Learning Tree; you
   only name it.
@@ -62,7 +66,10 @@ capture on, or choose a destination for you.
 
 ## Privacy
 
-Only the draft's title and text, and the destination you chose, are sent to TIL.
+The draft's title and text and the destination you chose are sent to TIL, and a
+screenshot only if you pick one in the file chooser. TIL removes its location and
+other hidden details; what you can see in the picture is kept, and it isn't
+checked for credentials. The plugin sends it only to TIL's upload address.
 Claude writes the draft from your conversation, so read it before publishing,
 and pause capture in repos you can't quote. Drafts that contain common credential
 formats are refused, on your machine and again on the server. That check is not

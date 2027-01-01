@@ -11,5 +11,8 @@ holds the security requirements.
 - Test with `node --test test/` and `claude plugin validate --strict .`.
 - The secret patterns here mirror `apps/web/lib/mcp/draftContent.ts` in `til`.
   Change both.
+- The model is hostile input too. No command takes a file path, and the upload
+  host in `scripts/screenshot.mjs` is a constant. It is the bucket `til`'s
+  server signs for; change both.
 - A repo's `.til.json` is hostile input: it may only turn capture off or suggest.
 - Changes land as pull requests.

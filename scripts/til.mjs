@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Settings and hooks for the TIL plugin. No dependencies.
+ * Settings, hooks and screenshot commands for the TIL plugin. No dependencies.
  *
  * Settings live in ~/.config/til-mcp/config.json, never in a repo. A repo's
  * `.til.json` is written by whoever wrote the repo, so it can only turn capture
@@ -17,6 +17,7 @@ import {
 } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
+import { pick, upload } from './screenshot.mjs';
 
 const MODES = ['off', 'asked', 'takeaways', 'everything'];
 const NUDGE_EVERY_MS = 20 * 60_000;
@@ -200,11 +201,21 @@ function hookInput() {
   }
 }
 
+const print = (value) => process.stdout.write(`${JSON.stringify(value)}\n`);
+
+function pickScreenshot(args) {
+  // A path here would let the model choose the file.
+  if (args.length) throw new Error('pick-screenshot takes nothing: the person chooses the file.');
+  print(pick({ dir }));
+}
+
 const [command, ...args] = process.argv.slice(2);
 const commands = {
   show: () => process.stdout.write(`${JSON.stringify(settings(), null, 2)}\n`),
   set: () => set(args),
   reviewed: () => countDraft(true),
+  'pick-screenshot': () => pickScreenshot(args),
+  'upload-screenshot': async () => print(await upload(args[0], args[1], { dir })),
   'after-save': () => countDraft(false),
   'session-start': sessionStart,
   'after-commit': () => afterCommit(hookInput()),
@@ -215,7 +226,7 @@ if (!commands[command]) {
   process.exit(1);
 }
 try {
-  commands[command]();
+  await commands[command]();
 } catch (error) {
   process.stderr.write(`til: ${error.message}\n`);
   process.exit(1);
